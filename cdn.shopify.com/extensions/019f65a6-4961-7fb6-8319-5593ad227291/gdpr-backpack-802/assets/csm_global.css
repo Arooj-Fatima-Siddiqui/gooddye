@@ -1,0 +1,10 @@
+.csm-cookie-consent {
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    position: fixed !important;
+    z-index: 2147483647 !important;
+    &::backdrop {
+        display: none
+    }
+}

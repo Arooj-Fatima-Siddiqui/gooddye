@@ -1,0 +1,660 @@
+.Alternating-Columns {
+    padding-bottom: 50px
+}
+
+.Alternating-Columns .row.one {
+    border: solid #000;
+    border-width: 3px 0 3px
+}
+
+.Alternating-Columns .row.two {
+    border: solid #000;
+    border-width: 0 0 3px
+}
+
+.Alternating-Columns .image {
+    flex: 0 0 50%
+}
+
+.Alternating-Columns .image img {
+    width: 100%;
+    height: 100%
+}
+
+.Alternating-Columns .text-content {
+    display: flex;
+    padding: var(--padding);
+    padding-right: calc(20px + 9%);
+    flex-direction: column;
+    justify-content: center;
+    flex: 0 0 50%
+}
+
+.Alternating-Columns .text {
+    margin-bottom: calc(15px + 2.5vw)
+}
+
+.Alternating-Columns .row.two h2 {
+    margin-bottom: 5vw
+}
+
+@media(max-width:800px) {
+    .Alternating-Columns .image {
+        order: 1
+    }
+    .Alternating-Columns .text-content {
+        order: 2;
+        padding: var(--mPaddingAlt);
+        padding-bottom: 7vw
+    }
+    .Alternating-Columns h2 {
+        margin-bottom: 3vw
+    }
+    .Alternating-Columns .row.two h2 {
+        margin-bottom: 7vw
+    }
+    .Alternating-Columns .text {
+        margin-bottom: 4vw
+    }
+}
+
+.Full-Width-Carousel {
+    padding: 50px 2.5vw 0 3.5vw;
+    clear: both
+}
+
+.Full-Width-Carousel .slick-track {
+    display: flex;
+    transition: left 1s
+}
+
+.Full-Width-Carousel .slick-track.slide-peek {
+    left: -5%
+}
+
+.Full-Width-Carousel .slick-slide {
+    display: flex;
+    height: 40vw;
+    max-height: 750px;
+    flex: 1 1 auto;
+    margin-right: 1vw;
+    position: relative;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    border-radius: 25px;
+    border: solid 3px #000
+}
+
+.Full-Width-Carousel .slick-slide img.background {
+    width: 100%;
+    height: auto;
+    min-height: 100%;
+    object-fit: cover
+}
+
+.Full-Width-Carousel .slick-slide img.mobile {
+    display: none
+}
+
+.Full-Width-Carousel .slick-slide .overlay {
+    height: 100%;
+    position: absolute;
+    left: 0;
+    top: 0;
+    padding: var(--padding)
+}
+
+.Full-Width-Carousel .slick-slide .text-content {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    z-index: 2
+}
+
+.Full-Width-Carousel .slick-slide .icon {
+    width: calc(50px + 3vw);
+    height: calc(50px + 3vw);
+    object-fit: cover;
+    margin-bottom: 1.5vw;
+    background-color: #fff;
+    border: solid .5px #000;
+    border-radius: 100%
+}
+
+.Full-Width-Carousel .slick-slide h3 {
+    font-family: acumin-pro;
+    font-size: calc(15px + 1vw);
+    font-weight: 600;
+    letter-spacing: .1vw;
+    margin: 0
+}
+
+.Full-Width-Carousel .slick-slide a {
+    font-size: calc(15px + 1vw);
+    font-family: integral cf bold;
+    text-transform: uppercase;
+    border-bottom: solid 3px;
+    padding-bottom: 3px
+}
+
+.Full-Width-Carousel .slick-slide a:hover {
+    opacity: .7
+}
+
+.Full-Width-Carousel .slick-slide .overlay.desktop-white {
+    color: #fff
+}
+
+.Full-Width-Carousel .slick-slide .overlay.desktop-white h3,
+.Full-Width-Carousel .slick-slide .overlay.desktop-white .text {
+    text-shadow: 1px 1px black
+}
+
+.Full-Width-Carousel .slick-slide .overlay.desktop-white a {
+    color: #fff;
+    border-color: #fff;
+    text-shadow: 1px 1px black;
+    box-shadow: 0 1px #000
+}
+
+.Full-Width-Carousel .slick-dots {
+    bottom: 2%
+}
+
+.Full-Width-Carousel .slick-dots button:before {
+    font-size: 1vw;
+    color: #d3d3d3 !important;
+    opacity: 1
+}
+
+.Full-Width-Carousel .slick-dots .slick-active button:before {
+    color: gray !important
+}
+
+@media(max-width:800px) {
+    .Full-Width-Carousel h2 {
+        padding-left: 3vw;
+        margin-bottom: 6.5vw
+    }
+    .Full-Width-Carousel .slick-slide {
+        height: auto;
+        border-width: 2px;
+        border-radius: 20px
+    }
+    .Full-Width-Carousel .slick-slide img.desktop {
+        display: none
+    }
+    .Full-Width-Carousel .slick-slide img.mobile {
+        display: block
+    }
+    .Full-Width-Carousel .slick-slide .overlay {
+        width: 100%;
+        padding: 7.5vw var(--mPaddingAlt)
+    }
+    .Full-Width-Carousel .slick-slide .text-content {
+        width: 100%;
+        flex-direction: row;
+        flex-wrap: wrap;
+        margin: 0;
+        height: auto;
+        align-items: flex-start;
+        text-align: left
+    }
+    .Full-Width-Carousel .slick-slide .text-wrap {
+        flex-direction: column;
+        flex: 0 1 auto;
+        padding-left: 3vw
+    }
+    .Full-Width-Carousel .slick-slide .link-wrap {
+        flex: 1 0 100%;
+        text-align: center
+    }
+    .Full-Width-Carousel .slick-slide .overlay.mobile-white {
+        color: #fff;
+        background: linear-gradient(to bottom, #0000004d, #0000004d 20%, #0003 30%, #0000 40% 100%)
+    }
+    .Full-Width-Carousel .slick-slide .overlay.mobile-white h3,
+    .Full-Width-Carousel .slick-slide .overlay.mobile-white .text {
+        text-shadow: 1px 1px black
+    }
+    .Full-Width-Carousel .slick-slide .overlay.mobile-white a {
+        color: #fff;
+        border-color: #fff;
+        text-shadow: 1px 1px black;
+        box-shadow: 0 1px #000
+    }
+    .Full-Width-Carousel .slick-dots li {
+        margin: 0 !important
+    }
+    .Full-Width-Carousel .slick-dots button:before {
+        font-size: 10px
+    }
+}
+
+@media(max-width:400px) {
+    .Full-Width-Carousel .slick-slide .icon {
+        width: 50px;
+        height: 50px
+    }
+    .Full-Width-Carousel .text-wrap .text {
+        font-size: calc(12px + 1vw)
+    }
+}
+
+@media(max-width:370px) {
+    .Full-Width-Carousel .slick-slide h3 {
+        font-size: calc(12px + 1vw)
+    }
+    .Full-Width-Carousel .slick-slide .text-wrap .text {
+        font-size: 14px
+    }
+}
+
+@media(max-width:350px) {
+    .Full-Width-Carousel .slick-slide .text-wrap .text {
+        font-size: 13px
+    }
+}
+
+.Instagram-Embed {
+    padding: 0 var(--padding) 1vw
+}
+
+.Instagram-Embed h2 {
+    text-align: center;
+    font-size: calc(18px + 1vw)
+}
+
+.Instagram-Embed .handle {
+    display: block;
+    text-align: center;
+    font-size: calc(12px + .75vw);
+    font-weight: 500
+}
+
+@media(max-width:800px) {
+    .Instagram-Embed {
+        padding: 0 var(--mPaddingAlt)
+    }
+}
+
+.Product-Listings-Scroller {
+    padding: calc(12px + 3.25vw) 0 0
+}
+
+.Product-Listings-Scroller h2 {
+    padding: 0 var(--padding);
+    margin-bottom: calc(12px + .75vw) !important
+}
+
+.Product-Listings-Scroller p.text {
+    padding: 0 var(--padding);
+    margin-bottom: calc(15px + 2vw)
+}
+
+.Product-Listings-Scroller .scroll {
+    column-gap: calc(8px + 1vw);
+    padding: 0 var(--padding) 15px
+}
+
+.Product-Listings-Scroller .item {
+    display: flex;
+    flex: 1 0 21.2vw;
+    flex-direction: column;
+    justify-content: space-between
+}
+
+.Product-Listings-Scroller .item img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-bottom: calc(10px + 1vw)
+}
+
+.Product-Listings-Scroller .item .collection-title {
+    margin-bottom: .25vw;
+    font-size: calc(10px + .5vw);
+    text-transform: uppercase
+}
+
+.Product-Listings-Scroller .item .product-title {
+    flex: 1 1 auto;
+    font-size: calc(10px + 1vw)
+}
+
+.Product-Listings-Scroller .item .price {
+    font-family: integral cf bold;
+    font-size: calc(10px + 1vw);
+    margin-bottom: .25vw
+}
+
+.Product-Listings-Scroller .item .yotpo-sr-bottom-line-summary {
+    flex-direction: row !important;
+    margin-bottom: calc(5px + 1vw)
+}
+
+.Product-Listings-Scroller .item .yotpo-sr-bottom-line-summary .star-container {
+    width: calc(10px + 1.2vw);
+    height: auto
+}
+
+.Product-Listings-Scroller .item .yotpo-sr-bottom-line-summary .yotpo-sr-bottom-line-text {
+    font-family: acumin pro !important;
+    font-size: calc(7px + 1vw) !important;
+    padding-left: .5vw
+}
+
+@media(max-width:800px) {
+    .Product-Listings-Scroller .item {
+        flex: 0 0 170px
+    }
+}
+
+.LP-Section {
+    --padding: calc(20px + 2.3%);
+    --mPaddingAlt: 5vw
+}
+
+.LP-Section .row,
+.LP-Section .scroll {
+    display: flex
+}
+
+.LP-Section .button {
+    display: flex;
+    width: calc(105px + 14vw);
+    height: calc(30px + 4vw);
+    font-size: calc(10px + 1.2vw);
+    font-weight: 600;
+    background-color: #000;
+    color: #fff;
+    text-transform: uppercase;
+    align-items: center;
+    justify-content: center;
+    font-family: integral cf bold;
+    letter-spacing: .15vw
+}
+
+.LP-Section .button:hover {
+    opacity: .7
+}
+
+.LP-Section .scroll {
+    width: 100%;
+    padding-bottom: 15px;
+    overflow-x: auto;
+    overflow-y: hidden
+}
+
+.LP-Section h1 {
+    visibility: hidden;
+    height: 0;
+    margin: 0
+}
+
+.LP-Section h2 {
+    font-family: integral cf bold;
+    font-size: calc(28px + 1.5vw);
+    line-height: 1;
+    margin-bottom: calc(12px + 1.5vw);
+    letter-spacing: 1px
+}
+
+.LP-Section .text {
+    font-size: calc(12px + 1.25vw);
+    font-weight: 400;
+    line-height: 1.35;
+    letter-spacing: 0
+}
+
+.LP-Section ul {
+    list-style: none;
+    margin: 0
+}
+
+@media(max-width:800px) {
+    .LP-Section .row {
+        flex-direction: column
+    }
+}
+
+.Two-Col-Hero {
+    padding-top: calc(12px + 3.25vw)
+}
+
+.Two-Col-Hero .row {
+    align-items: center
+}
+
+.Two-Col-Hero .text-content {
+    flex: 1 1 auto;
+    padding: 0 var(--padding)
+}
+
+.Two-Col-Hero .text-content .text li {
+    margin-bottom: 0
+}
+
+.Two-Col-Hero .text-content .text li:before {
+    content: "\2713";
+    margin-right: .6vw
+}
+
+.Two-Col-Hero .text-content .button {
+    margin-top: calc(10px + 2.5vw)
+}
+
+.Two-Col-Hero .image {
+    flex: 0 0 43%
+}
+
+.Two-Col-Hero .image img {
+    display: block;
+    width: 100%;
+    height: 100%
+}
+
+@media(max-width:800px) {
+    .Two-Col-Hero {
+        padding-top: 15px
+    }
+    .Two-Col-Hero .text-content {
+        padding: var(--padding)
+    }
+    .Two-Col-Hero .image {
+        flex: 1 0 100vw
+    }
+}
+
+.Two-Col-Hero.first-section {
+    padding-top: 0
+}
+
+.Two-Column-Scroller {
+    padding: var(--padding) 0
+}
+
+.Two-Column-Scroller h2 {
+    padding: 0 var(--padding)
+}
+
+.Two-Column-Scroller .scroll {
+    column-gap: 21px;
+    padding: 0 var(--padding) 15px
+}
+
+.Two-Column-Scroller .item {
+    display: flex;
+    flex: 0 0 100%;
+    width: 100%
+}
+
+.Two-Column-Scroller .image {
+    flex: 0 0 50%
+}
+
+.Two-Column-Scroller .image img {
+    width: 100%;
+    height: 100%;
+    -webkit-user-select: none;
+    user-select: none
+}
+
+.Two-Column-Scroller .text-content {
+    display: flex;
+    padding: 5% 7% 7%;
+    flex-direction: column;
+    justify-content: center;
+    flex: 1 0 50%;
+    background-color: #b2aa9f;
+    -webkit-user-select: none;
+    user-select: none
+}
+
+.Two-Column-Scroller .stars {
+    font-size: calc(14px + 1vw);
+    letter-spacing: 1px;
+    line-height: 1
+}
+
+.Two-Column-Scroller h3 {
+    font-size: calc(25px + 1.6vw);
+    line-height: 1;
+    margin-bottom: 2.5vw
+}
+
+.Two-Column-Scroller .name {
+    text-transform: uppercase;
+    font-size: calc(10px + 1vw);
+    font-weight: 500;
+    margin-bottom: 2.5vw;
+    display: flex;
+    align-items: center
+}
+
+.Two-Column-Scroller .name:before {
+    content: "";
+    display: block;
+    width: 15px;
+    height: 2px;
+    margin-top: 2px;
+    background: #000
+}
+
+.Two-Column-Scroller a {
+    font-size: calc(13px + 1.1vw);
+    font-family: integral cf bold;
+    text-transform: uppercase
+}
+
+.Two-Column-Scroller a:hover {
+    opacity: .7
+}
+
+.Two-Column-Scroller a span {
+    border-bottom: solid 3px;
+    padding-bottom: 3px
+}
+
+@media(max-width:800px) {
+    .Two-Column-Scroller h2 {
+        padding: 0 var(--mPaddingAlt)
+    }
+    .Two-Column-Scroller .scroll {
+        padding: 0 var(--mPaddingAlt) 15px
+    }
+    .Two-Column-Scroller .item {
+        flex-direction: column;
+        flex: 0 0 86.5%
+    }
+    .Two-Column-Scroller .image {
+        flex: 0 0 auto
+    }
+    .Two-Column-Scroller .text-content {
+        flex: 1 0 auto;
+        justify-content: center
+    }
+    .Two-Column-Scroller h3 {
+        flex: 1 0 auto
+    }
+}
+
+#Announcement-Section {
+    display: flex;
+    flex-direction: row;
+    padding: 10px 2.25% 12px;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: nowrap;
+    row-gap: 10px;
+    column-gap: 40px
+}
+
+#Announcement-Section .announcement-text span {
+    color: #000
+}
+
+#Announcement-Section .announcement-text a:hover {
+    opacity: .75
+}
+
+#Announcement-Section .announcement-text .highlight {
+    color: #fff;
+    background-color: #000;
+    padding: 3px 5px 5px;
+    border-radius: 5px
+}
+
+@media(max-width:1000px) {
+    #Announcement-Section {
+        flex-direction: column
+    }
+}
+
+.image-text-slider-section {
+    margin-left: auto;
+    margin-right: auto
+}
+
+.image-text-slider-section h2 {
+    text-indent: 13px;
+    margin-bottom: 30px
+}
+
+.image-text-slider-section .slide {
+    padding: 13px
+}
+
+.image-text-slider-section .slide .text-content {
+    padding: 15px
+}
+
+.image-text-slider-section .slide strong {
+    display: block;
+    margin-bottom: 15px
+}
+
+.image-text-slider-section .slick-prev {
+    left: 20px;
+    z-index: 999
+}
+
+.image-text-slider-section .slick-next {
+    right: 20px;
+    z-index: 999
+}
+
+@media(max-width:768px) {
+    .image-text-slider-section .slick-prev {
+        left: 5px
+    }
+    .image-text-slider-section .slick-next {
+        right: 5px
+    }
+}
+
+/*# sourceMappingURL=/cdn/shop/t/87/compiled_assets/styles.css.map?v=64532319068463920351781552434 */

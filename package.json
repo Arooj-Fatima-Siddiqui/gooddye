@@ -1,0 +1,13 @@
+{
+  "name": "gooddyeyoung-clone",
+  "version": "1.0.0",
+  "description": "GoodDyeYoung E-commerce Node.js Server & WordPress Bridge",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {},
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}

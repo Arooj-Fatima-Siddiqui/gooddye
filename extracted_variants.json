@@ -1,0 +1,562 @@
+{
+  "40559192539272": {
+    "id": "40559192539272",
+    "price": 1900,
+    "title": "All In This Together",
+    "handle": "all-in-this-together",
+    "image": "/cdn/shop/files/Overlay_AllInThisTogether_5oz_v1.jpg?v=1730843622"
+  },
+  "45068975440008": {
+    "id": "45068975440008",
+    "price": 1900,
+    "title": "Baddie",
+    "handle": "baddie",
+    "image": "/cdn/shop/files/Baddie-PPage-swatch.jpg?v=1776973019"
+  },
+  "42454838444168": {
+    "id": "42454838444168",
+    "price": 2000,
+    "title": "Blue Ruin Trio",
+    "handle": "blue-ruin-trio",
+    "image": "/cdn/shop/files/Overlay_BlueRuin_SSTrio_v1.jpg?v=1730845820"
+  },
+  "43324188295304": {
+    "id": "43324188295304",
+    "price": 1900,
+    "title": "Brainwash",
+    "handle": "brainwash-neon-pink-semi-permanent-hair-dye",
+    "image": "/cdn/shop/files/Glitched-PPage-Ecomm-Brainwash-Swatch_fe019053-98b6-4ad3-8bca-a0a8099aa20c.jpg?v=1740412086"
+  },
+  "41271040245896": {
+    "id": "41271040245896",
+    "price": 1900,
+    "title": "Devil's Ivy",
+    "handle": "devils-ivy-mossy-green-semi-permanent-hair-dye",
+    "image": "/cdn/shop/files/Overlay_DevilsIvy_5oz_v1.jpg?v=1730843759"
+  },
+  "40559192408200": {
+    "id": "40559192408200",
+    "price": 1900,
+    "title": "Dream Big",
+    "handle": "dream-big",
+    "image": "/cdn/shop/files/Overlay_DreamBig_5oz_v1.jpg?v=1730843879"
+  },
+  "40559189917832": {
+    "id": "40559189917832",
+    "price": 1000,
+    "title": "Du Hast",
+    "handle": "du-hast",
+    "image": "/cdn/shop/files/Overlay_DuHast_5oz_v1.jpg?v=1729632199"
+  },
+  "40921461227656": {
+    "id": "40921461227656",
+    "price": 3000,
+    "title": "Dye Duos",
+    "handle": "dye-duo-copper",
+    "image": "/cdn/shop/files/COPPER-DYE-DUO.jpg?v=1697821794"
+  },
+  "40921462702216": {
+    "id": "40921462702216",
+    "price": 3000,
+    "title": "Dye Duos",
+    "handle": "dye-duo-pink",
+    "image": "/cdn/shop/files/PINK-DYE-DUO.jpg?v=1697821776"
+  },
+  "40921442582664": {
+    "id": "40921442582664",
+    "price": 3000,
+    "title": "Dye Duos",
+    "handle": "dye-duo-red",
+    "image": "/cdn/shop/files/RED-DYE-DUO.jpg?v=1697821838"
+  },
+  "40559193489544": {
+    "id": "40559193489544",
+    "price": 1500,
+    "title": "DYEposit",
+    "handle": "dyeposit-chocolate",
+    "image": "/cdn/shop/files/Overlay_DYEpositChocolate_v1.jpg?v=1730848232"
+  },
+  "40559194865800": {
+    "id": "40559194865800",
+    "price": 2000,
+    "title": "DYEposit",
+    "handle": "dyeposit-copper",
+    "image": "/cdn/shop/files/Overlay_DYEpositCopper_v1.jpg?v=1730848247"
+  },
+  "40559195717768": {
+    "id": "40559195717768",
+    "price": 1500,
+    "title": "DYEposit",
+    "handle": "dyeposit-pink",
+    "image": "/cdn/shop/files/Overlay_DYEpositPink_v1_5520710c-62cf-48c9-ad23-6e17923618d4.jpg?v=1751914424"
+  },
+  "40559194407048": {
+    "id": "40559194407048",
+    "price": 2000,
+    "title": "DYEposit",
+    "handle": "dyeposit-platinum",
+    "image": "/cdn/shop/files/Overlay_DYEpositPlatinum_v1.jpg?v=1730848241"
+  },
+  "40559194734728": {
+    "id": "40559194734728",
+    "price": 2000,
+    "title": "DYEposit",
+    "handle": "dyeposit-red",
+    "image": "/cdn/shop/files/Overlay_DYEpositRed_v1_7cffb3cf-0201-410c-a325-24fca2e6ee12.jpg?v=1751914414"
+  },
+  "40559194112136": {
+    "id": "40559194112136",
+    "price": 1500,
+    "title": "DYEposit",
+    "handle": "dyeposit-silver",
+    "image": "/cdn/shop/files/Overlay_DYEpositSilver_v1.jpg?v=1730848237"
+  },
+  "45021892739208": {
+    "id": "45021892739208",
+    "price": 3000,
+    "title": "Ego Death Archive Photo Tee - M",
+    "handle": "ego-death-archive-photo-tee",
+    "image": "/cdn/shop/files/Tour-Merch-2026-PPage-BlackTee-back.jpg?v=1775848206"
+  },
+  "45021892771976": {
+    "id": "45021892771976",
+    "price": 3000,
+    "title": "Ego Death Archive Photo Tee - L",
+    "handle": "ego-death-archive-photo-tee",
+    "image": "/cdn/shop/files/Tour-Merch-2026-PPage-BlackTee-back.jpg?v=1775848206"
+  },
+  "45021892804744": {
+    "id": "45021892804744",
+    "price": 3000,
+    "title": "Ego Death Archive Photo Tee - XL",
+    "handle": "ego-death-archive-photo-tee",
+    "image": "/cdn/shop/files/Tour-Merch-2026-PPage-BlackTee-back.jpg?v=1775848206"
+  },
+  "45021892837512": {
+    "id": "45021892837512",
+    "price": 3000,
+    "title": "Ego Death Archive Photo Tee - 2XL",
+    "handle": "ego-death-archive-photo-tee",
+    "image": "/cdn/shop/files/Tour-Merch-2026-PPage-BlackTee-back.jpg?v=1775848206"
+  },
+  "42454839427208": {
+    "id": "42454839427208",
+    "price": 2000,
+    "title": "Encore Trio",
+    "handle": "encore-trio",
+    "image": "/cdn/shop/files/Overlay_Encore_SSTrio_v1.jpg?v=1730846290"
+  },
+  "42454838313096": {
+    "id": "42454838313096",
+    "price": 2000,
+    "title": "Ex-Girl Trio",
+    "handle": "ex-girl-trio",
+    "image": "/cdn/shop/files/Overlay_ExGirl_SSTrio_v2.jpg?v=1730845414"
+  },
+  "42454839525512": {
+    "id": "42454839525512",
+    "price": 2000,
+    "title": "Front Row Trio",
+    "handle": "front-row-trio",
+    "image": "/cdn/shop/files/Overlay_FrontRow_SSTrio_v1.jpg?v=1730846445"
+  },
+  "40559190835336": {
+    "id": "40559190835336",
+    "price": 1900,
+    "title": "Blue Ruin",
+    "handle": "gdy-blue-ruin",
+    "image": "/cdn/shop/files/Overlay_BlueRuin_5oz_v2_1f70cb61-994f-4ac7-8e85-6e7e7f59ded5.jpg?v=1763050933"
+  },
+  "40559190737032": {
+    "id": "40559190737032",
+    "price": 1900,
+    "title": "Ex-Girl",
+    "handle": "gdy-ex-girl",
+    "image": "/cdn/shop/files/Overlay_ExGirl_5oz_v2_a2422286-d5ac-4251-88ff-63f998d0cb78.jpg?v=1730845405"
+  },
+  "44590639743112": {
+    "id": "44590639743112",
+    "price": 800,
+    "title": "GDY Hair Comb",
+    "handle": "gdy-hair-comb",
+    "image": "/cdn/shop/files/Holiday-2025-PPage-Images-Comb4.jpg?v=1766075044"
+  },
+  "40559188541576": {
+    "id": "40559188541576",
+    "price": 1700,
+    "title": "GDY Hair Lightening Kit",
+    "handle": "gdy-hair-lightening-kit",
+    "image": "/cdn/shop/files/EcomProductSwatchOverlay_LighteningKit_4oz_2026.jpg?v=1774898067"
+  },
+  "40559190540424": {
+    "id": "40559190540424",
+    "price": 1900,
+    "title": "Kowabunga",
+    "handle": "gdy-kowabunga",
+    "image": "/cdn/shop/files/Overlay_Kowabunga_5oz_v1.jpg?v=1730844117"
+  },
+  "40559188672648": {
+    "id": "40559188672648",
+    "price": 1000,
+    "title": "Peach Fuzz",
+    "handle": "gdy-lighter-daze-peach-fuzz",
+    "image": "/cdn/shop/files/Overlay_PeachFuzz_5oz_v1_16d02039-9066-4b75-95a4-1b6ea858630d.jpg?v=1730847324"
+  },
+  "40559188770952": {
+    "id": "40559188770952",
+    "price": 1900,
+    "title": "Pink Puff",
+    "handle": "gdy-lighter-daze-pink-puff",
+    "image": "/cdn/shop/files/Overlay_PinkPuff_5oz_v1.jpg?v=1729632057"
+  },
+  "40559190376584": {
+    "id": "40559190376584",
+    "price": 1900,
+    "title": "Narwhal",
+    "handle": "gdy-narwhal",
+    "image": "/cdn/shop/files/Overlay_Narwhal_5oz_v1.jpg?v=1730844304"
+  },
+  "40559190245512": {
+    "id": "40559190245512",
+    "price": 1900,
+    "title": "None More Black",
+    "handle": "gdy-none-more-black",
+    "image": "/cdn/shop/products/Primary_Product_NMB.jpg?v=1675829540"
+  },
+  "40559189721224": {
+    "id": "40559189721224",
+    "price": 1900,
+    "title": "PPL Eater",
+    "handle": "gdy-ppl-eater",
+    "image": "/cdn/shop/files/Overlay_PPLEater_5oz_v1_e812cd0c-0083-46b7-88dc-9b972de1e116.jpg?v=1730845321"
+  },
+  "40559191195784": {
+    "id": "40559191195784",
+    "price": 1900,
+    "title": "Riot",
+    "handle": "gdy-riot",
+    "image": "/cdn/shop/files/Overlay_Riot_5oz_v1.jpg?v=1730845154"
+  },
+  "40559189229704": {
+    "id": "40559189229704",
+    "price": 1900,
+    "title": "Rock Lobster",
+    "handle": "gdy-rock-lobster",
+    "image": "/cdn/shop/files/Overlay_RockLobster_5oz_v1.jpg?v=1730845121"
+  },
+  "40559190933640": {
+    "id": "40559190933640",
+    "price": 1900,
+    "title": "Steal My Sunshine",
+    "handle": "gdy-steal-my-sunshine",
+    "image": "/cdn/shop/files/Overlay_SMS_5oz_v1.jpg?v=1763050841"
+  },
+  "40559188607112": {
+    "id": "40559188607112",
+    "price": 1900,
+    "title": "Stoned Pony",
+    "handle": "gdy-stoned-pony",
+    "image": "/cdn/shop/files/Overlay_StonedPony_5oz_v1.jpg?v=1730848630"
+  },
+  "42454839328904": {
+    "id": "42454839328904",
+    "price": 2000,
+    "title": "Glow On Trio",
+    "handle": "glow-on-trio",
+    "image": "/cdn/shop/files/Overlay_GlowOn_SSTrio_v1.jpg?v=1730846450"
+  },
+  "40918582886536": {
+    "id": "40918582886536",
+    "price": 1000,
+    "title": "Good Dye Young eGift Cards - $10.00",
+    "handle": "good-dye-young-hair-dye-gift-cards",
+    "image": "/cdn/shop/files/GiftCardImage2026-carousel.jpg?v=1769724263"
+  },
+  "40918582919304": {
+    "id": "40918582919304",
+    "price": 2000,
+    "title": "Good Dye Young eGift Cards - $20.00",
+    "handle": "good-dye-young-hair-dye-gift-cards",
+    "image": "/cdn/shop/files/GiftCardImage2026-carousel.jpg?v=1769724263"
+  },
+  "40918582952072": {
+    "id": "40918582952072",
+    "price": 5000,
+    "title": "Good Dye Young eGift Cards - $50.00",
+    "handle": "good-dye-young-hair-dye-gift-cards",
+    "image": "/cdn/shop/files/GiftCardImage2026-carousel.jpg?v=1769724263"
+  },
+  "40918582984840": {
+    "id": "40918582984840",
+    "price": 10000,
+    "title": "Good Dye Young eGift Cards - $100.00",
+    "handle": "good-dye-young-hair-dye-gift-cards",
+    "image": "/cdn/shop/files/GiftCardImage2026-carousel.jpg?v=1769724263"
+  },
+  "40559190081672": {
+    "id": "40559190081672",
+    "price": 1900,
+    "title": "Gravedigger",
+    "handle": "gravedigger",
+    "image": "/cdn/shop/files/Overlay_Gravedigger_5oz_v1.jpg?v=1730843998"
+  },
+  "41053157032072": {
+    "id": "41053157032072",
+    "price": 700,
+    "title": "Grip Clips",
+    "handle": "grip-clips",
+    "image": "/cdn/shop/files/Holiday-2025-PPage-Images-HairHelpers-Clips2.jpg?v=1764780633"
+  },
+  "41876828946568": {
+    "id": "41876828946568",
+    "price": 5700,
+    "title": "The Wash Day Set",
+    "handle": "hair-care-set",
+    "image": "/cdn/shop/files/ColorKindBundles-PPage-Images2.jpg?v=1766179611"
+  },
+  "43773643227272": {
+    "id": "43773643227272",
+    "price": 3500,
+    "title": "Lightening Kit Trio",
+    "handle": "hair-lightening-kit-trio",
+    "image": "/cdn/shop/files/Overlay_2_LKTrioBundle.jpg?v=1750297151"
+  },
+  "41876784513160": {
+    "id": "41876784513160",
+    "price": 4000,
+    "title": "The Prep & Prime Duo",
+    "handle": "hair-prep-prime-set",
+    "image": "/cdn/shop/files/ColorKindBundles-PPage-Images4.jpg?v=1766179583"
+  },
+  "43934028857480": {
+    "id": "43934028857480",
+    "price": 1900,
+    "title": "Iced Matcha",
+    "handle": "iced-matcha",
+    "image": "/cdn/shop/files/Carousel-_0020_Overlay_IcedMatcha_5oz_v2.jpg?v=1757531809"
+  },
+  "43934034821256": {
+    "id": "43934034821256",
+    "price": 1900,
+    "title": "Indigo Tea",
+    "handle": "indigo-tea",
+    "image": "/cdn/shop/files/Carousel-_0019_Overlay_IndigoTea_5oz_v2.jpg?v=1757531945"
+  },
+  "40559190179976": {
+    "id": "40559190179976",
+    "price": 1000,
+    "title": "Killswitch",
+    "handle": "killswitch",
+    "image": "/cdn/shop/files/Overlay_Killswitch_5oz_v2.jpg?v=1730844067"
+  },
+  "40559189786760": {
+    "id": "40559189786760",
+    "price": 1000,
+    "title": "KO",
+    "handle": "ko",
+    "image": "/cdn/shop/files/Overlay_KO_5oz_v1.jpg?v=1730844114"
+  },
+  "42454839296136": {
+    "id": "42454839296136",
+    "price": 2000,
+    "title": "Kowabunga Trio",
+    "handle": "kowabunga-trio",
+    "image": "/cdn/shop/files/Overlay_Kowabunga_SSTrio_v1.jpg?v=1730846558"
+  },
+  "41373778477192": {
+    "id": "41373778477192",
+    "price": 2900,
+    "title": "Lighten & Tone Duo",
+    "handle": "lighten-tone-duo",
+    "image": "/cdn/shop/files/PLATINUM-DYE-DUO.jpg?v=1739481250"
+  },
+  "43773637984392": {
+    "id": "43773637984392",
+    "price": 2700,
+    "title": "Lightening Kit Duo",
+    "handle": "lightening-kit-duo",
+    "image": "/cdn/shop/files/Overlay_2_LKDuoBundle.jpg?v=1750297211"
+  },
+  "42454838280328": {
+    "id": "42454838280328",
+    "price": 2000,
+    "title": "Streaks & Strands Lightening Kit Trio",
+    "handle": "lightening-kit-trio",
+    "image": "/cdn/shop/files/Overlay_LighteningKit_SSTrio_v1.jpg?v=1731463405"
+  },
+  "43324197666952": {
+    "id": "43324197666952",
+    "price": 1900,
+    "title": "Limelight",
+    "handle": "limelight-neon-green-semi-permanent-hair-dye",
+    "image": "/cdn/shop/files/Glitched-PPage-Ecomm-Limelight-Swatch_a219bfc1-3a58-4e01-b47e-8d3087a2cf22.jpg?v=1740415455"
+  },
+  "40559192703112": {
+    "id": "40559192703112",
+    "price": 1900,
+    "title": "Live Laugh Love",
+    "handle": "live-laugh-love",
+    "image": "/cdn/shop/files/Overlay_LiveLaughLove_5oz_v1.jpg?v=1729632011"
+  },
+  "40559192277128": {
+    "id": "40559192277128",
+    "price": 1900,
+    "title": "Make It Happen",
+    "handle": "make-it-happen",
+    "image": "/cdn/shop/files/Overlay_MakeItHappen_5oz_v1.jpg?v=1730844126"
+  },
+  "40559192342664": {
+    "id": "40559192342664",
+    "price": 1900,
+    "title": "Move Mountains",
+    "handle": "move-mountains",
+    "image": "/cdn/shop/files/Overlay_MoveMountains_5oz_v1.jpg?v=1730844453"
+  },
+  "44736122093704": {
+    "id": "44736122093704",
+    "price": 1900,
+    "title": "Nasty",
+    "handle": "nasty",
+    "image": "/cdn/shop/files/RicoNasty-PPage-Ecomm_0009_EcomProductSwatchOverlay_Nasty_2.jpg?v=1769715841"
+  },
+  "41876693188744": {
+    "id": "41876693188744",
+    "price": 1000,
+    "title": "One Night Only",
+    "handle": "orange-temporary-hair-makeup",
+    "image": "/cdn/shop/files/ONO-Orange-Ecomm.jpg?v=1710191097"
+  },
+  "42454838345864": {
+    "id": "42454838345864",
+    "price": 2000,
+    "title": "PPL Eater Trio",
+    "handle": "ppl-eater-trio",
+    "image": "/cdn/shop/files/Overlay_PPLEater_SSTrio_v1_6a424bef-88ae-4d6e-85c2-d69e2eea96bb.jpg?v=1730846658"
+  },
+  "40559188410504": {
+    "id": "40559188410504",
+    "price": 3000,
+    "title": "Pre Wash (Scalp Scrub)",
+    "handle": "pre-wash-weekly-detox-and-scalp-treatment",
+    "image": "/cdn/shop/files/ColorKind-PPage-Images-PreWash2025.jpg?v=1751406830"
+  },
+  "40559188476040": {
+    "id": "40559188476040",
+    "price": 2800,
+    "title": "Prime (Hair Primer)",
+    "handle": "prime-color-kind-primer",
+    "image": "/cdn/shop/files/ColorKind-PPage-Images-Prime2025.jpg?v=1751406792"
+  },
+  "41876698136712": {
+    "id": "41876698136712",
+    "price": 1000,
+    "title": "One Night Only",
+    "handle": "red-temporary-hair-makeup",
+    "image": "/cdn/shop/files/ONO-Red-Ecomm.jpg?v=1710191537"
+  },
+  "40559188213896": {
+    "id": "40559188213896",
+    "price": 2600,
+    "title": "Rinse (Conditioner)",
+    "handle": "rinse-color-kind-conditioner",
+    "image": "/cdn/shop/files/ColorKind-PPage-Images-Rinse2025.jpg?v=1751406852"
+  },
+  "42454838837384": {
+    "id": "42454838837384",
+    "price": 2000,
+    "title": "Rock Lobster Trio",
+    "handle": "rock-lobster-trio",
+    "image": "/cdn/shop/files/Overlay_RockLobster_SSTrio_v1.jpg?v=1730846690"
+  },
+  "43934028038280": {
+    "id": "43934028038280",
+    "price": 1900,
+    "title": "Rose Mocha",
+    "handle": "rose-mocha",
+    "image": "/cdn/shop/files/Carousel-_0018_Overlay_RoseMocha_5oz_v2.jpg?v=1757531904"
+  },
+  "41876765638792": {
+    "id": "41876765638792",
+    "price": 3600,
+    "title": "The Essentials Duo",
+    "handle": "shampoo-conditioner-set",
+    "image": "/cdn/shop/files/ColorKindBundles-PPage-Images3.jpg?v=1766179581"
+  },
+  "43324202975368": {
+    "id": "43324202975368",
+    "price": 1900,
+    "title": "Sonic Wave",
+    "handle": "sonic-wave-neon-blue-semi-permanent-hair-dye",
+    "image": "/cdn/shop/files/Glitched-PPage-Ecomm-SonicWave-Swatch_528bb4e1-4bdf-4935-aa89-49d7adf8e9e8.jpg?v=1740440491"
+  },
+  "43324201631880": {
+    "id": "43324201631880",
+    "price": 1900,
+    "title": "Space Out",
+    "handle": "space-out-neon-purple-semi-permanent-hair-dye",
+    "image": "/cdn/shop/files/Glitched-PPage-Ecomm-SpaceOut-Swatch_944a2173-2350-4a7d-ac9c-06efabe2374e.jpg?v=1740440805"
+  },
+  "44920265932936": {
+    "id": "44920265932936",
+    "price": 2400,
+    "title": "Steep My Sunshine",
+    "handle": "steep-my-sunshine",
+    "image": "/cdn/shop/files/TeaLady-LK-Ecomm_0002_Tea-Lady-Product-1.jpg?v=1774373866"
+  },
+  "40559193849992": {
+    "id": "40559193849992",
+    "price": 1000,
+    "title": "Streaks & Strands Lightening Kit",
+    "handle": "streaks-strands-lightening-kit",
+    "image": "/cdn/shop/files/Overlay_LighteningKit_SS_v1.jpg?v=1730844917"
+  },
+  "41876844347528": {
+    "id": "41876844347528",
+    "price": 7700,
+    "title": "The Color Kind Routine",
+    "handle": "the-color-kind-routine",
+    "image": "/cdn/shop/files/ColorKindBundles-PPage-Images1.jpg?v=1766179612"
+  },
+  "44349451305096": {
+    "id": "44349451305096",
+    "price": 3990,
+    "title": "The Ego Remix Set",
+    "handle": "the-ego-remix-set",
+    "image": "/cdn/shop/files/Ego-PPage-Ecomm-EgoRecipe.jpg?v=1760115114"
+  },
+  "44554535403656": {
+    "id": "44554535403656",
+    "price": 3500,
+    "title": "The GDY Candle",
+    "handle": "the-gdy-candle",
+    "image": "/cdn/shop/files/Holiday-2025-PPage-Images-Candle1.jpg?v=1765385061"
+  },
+  "44590642004104": {
+    "id": "44590642004104",
+    "price": 1000,
+    "title": "The GDY Shower Cap",
+    "handle": "the-gdy-shower-cap",
+    "image": "/cdn/shop/files/Holiday-2025-PPage-Images-ShowerCap1_1.jpg?v=1766075409"
+  },
+  "40559191031944": {
+    "id": "40559191031944",
+    "price": 1900,
+    "title": "Toxicity",
+    "handle": "toxicity",
+    "image": "/cdn/shop/files/Overlay_Toxicity_5oz_v1.jpg?v=1730844314"
+  },
+  "40559188148360": {
+    "id": "40559188148360",
+    "price": 2600,
+    "title": "Wash (Shampoo)",
+    "handle": "wash-color-kind-shampoo",
+    "image": "/cdn/shop/files/ColorKind-PPage-Images-Wash2025.jpg?v=1751406877"
+  },
+  "45852199420040": {
+    "id": "45852199420040",
+    "price": 2900,
+    "title": "Carry Your Pride Dopp Kit",
+    "handle": "merch",
+    "image": "/cdn/shop/files/gdy_robo_stacked_blck_1.png?v=1666970473"
+  }
+}

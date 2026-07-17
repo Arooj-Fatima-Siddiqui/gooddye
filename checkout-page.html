@@ -1,0 +1,664 @@
+<!doctype html>
+<html class="js" lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111111">
+  <title>Checkout – Good Dye Young</title>
+  <link rel="shortcut icon" href="/cdn/shop/files/gdy-favicon_32x32.jpg?v=1659387215" type="image/png" />
+  <style>
+    @font-face { font-family:"Tenor Sans"; font-weight:400; src:url("/cdn/fonts/tenor_sans/tenorsans_n4.966071a72c28462a9256039d3e3dc5b0cf314f65.woff2") format("woff2"); }
+    @font-face { font-family:Outfit; font-weight:300; src:url("/cdn/fonts/outfit/outfit_n3.8c97ae4c4fac7c2ea467a6dc784857f4de7e0e37.woff2") format("woff2"); }
+    @font-face { font-family:Outfit; font-weight:600; src:url("/cdn/fonts/outfit/outfit_n6.dfcbaa80187851df2e8384061616a8eaa1702fdc.woff2") format("woff2"); }
+  </style>
+  <link rel="stylesheet" href="/cdn/shop/t/87/assets/theme.css?v=52128201340622761591782879556" type="text/css" media="all" />
+  <link rel="stylesheet" href="/cdn/shop/t/87/assets/custom.css?v=125319413663847716101781552434" type="text/css" media="all" />
+  <style>
+    :root {
+      --colorBtnPrimary:#111111; --colorBtnPrimaryText:#ffffff;
+      --colorBody:#ffffff; --colorFooter:#000000; --colorFooterText:#ffffff;
+      --colorNav:#ffffff; --colorNavText:#000000;
+      --colorAnnouncement:#0f0f0f; --colorAnnouncementText:#000000;
+      --typeHeaderPrimary:"Tenor Sans"; --typeBasePrimary:Outfit;
+      --typeBaseSize:18px; --typeBaseWeight:300; --buttonRadius:0px;
+    }
+    body { font-family: Outfit, sans-serif; font-weight: 300; background: #fff; color: #000; }
+
+    /* Announcement bar */
+    .announcement-bar { background: #0f0f0f; padding: 10px; text-align: center; font-size: 13px; color: #fff; letter-spacing: 0.05em; }
+    .announcement-bar a { color: #fff; text-decoration: underline; }
+
+    /* Site header - matches the real one */
+    #SiteHeader { background: #fff; border-bottom: 1px solid #e8e8e8; position: sticky; top: 0; z-index: 100; }
+    .header-wrapper { display: flex; align-items: center; justify-content: space-between; padding: 0 30px; height: 60px; max-width: 1400px; margin: 0 auto; }
+    .header-logo { flex: 1; display: flex; justify-content: center; }
+    .header-logo img { height: 38px; width: auto; }
+    .header-left, .header-right { flex: 1; display: flex; align-items: center; }
+    .header-right { justify-content: flex-end; gap: 16px; }
+    .header-back { font-size: 13px; color: #000; text-decoration: none; display: flex; align-items: center; gap: 6px; font-weight: 300; }
+    .header-back:hover { opacity: 0.7; }
+    .header-secure { font-size: 12px; color: #555; display: flex; align-items: center; gap: 5px; }
+
+    /* Main checkout layout */
+    .checkout-page { display: grid; grid-template-columns: 1fr 1fr; min-height: calc(100vh - 110px); }
+
+    /* LEFT: Order summary — dark */
+    .order-summary-panel {
+      background: #111111;
+      color: #fff;
+      padding: 48px 56px 48px 40px;
+      border-right: 1px solid #222;
+    }
+    .summary-label {
+      font-family: "Tenor Sans", sans-serif;
+      font-size: 13px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #aaa;
+      margin-bottom: 28px;
+    }
+    .cart-item-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid #2a2a2a;
+    }
+    .cart-item-row:first-of-type { border-top: 1px solid #2a2a2a; }
+    .cart-item-img-wrap { position: relative; flex-shrink: 0; }
+    .cart-item-img-wrap img {
+      width: 60px; height: 60px; object-fit: cover;
+      border-radius: 4px; border: 1px solid #333; background: #222;
+    }
+    .qty-pill {
+      position: absolute; top: -7px; right: -7px;
+      background: #888; color: #fff;
+      width: 20px; height: 20px; border-radius: 50%;
+      font-size: 11px; font-weight: 600;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .cart-item-meta { flex: 1; }
+    .cart-item-title { font-size: 14px; font-weight: 600; color: #fff; margin-bottom: 2px; }
+    .cart-item-sub { font-size: 12px; color: #888; }
+    .cart-item-price { font-size: 14px; font-weight: 600; color: #fff; }
+
+    .order-totals { margin-top: 20px; }
+    .total-line { display: flex; justify-content: space-between; font-size: 14px; color: #aaa; padding: 8px 0; }
+    .total-line.grand { color: #fff; font-size: 18px; font-family: "Tenor Sans", sans-serif; border-top: 1px solid #333; margin-top: 8px; padding-top: 16px; }
+    .total-line.grand span:last-child { color: #fff; font-weight: 600; }
+    .free-ship-note { margin-top: 16px; font-size: 12px; color: #4CAF50; display: flex; align-items: center; gap: 5px; }
+
+    /* RIGHT: Form */
+    .checkout-form-panel { background: #fff; padding: 48px 40px 48px 56px; }
+    .form-section-head {
+      font-family: "Tenor Sans", sans-serif;
+      font-size: 11px; letter-spacing: 3px;
+      text-transform: uppercase; color: #888;
+      margin: 28px 0 14px; padding-bottom: 10px;
+      border-bottom: 1px solid #eee;
+    }
+    .form-section-head:first-child { margin-top: 0; }
+    .form-row-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 11px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; color: #555; margin-bottom: 6px; }
+    .form-group input, .form-group select {
+      width: 100%; padding: 11px 14px;
+      border: 1px solid #ddd; border-radius: var(--buttonRadius, 0);
+      font-family: Outfit, sans-serif; font-size: 15px; font-weight: 300;
+      background: #fff; color: #000;
+      transition: border-color 0.15s;
+    }
+    .form-group input:focus, .form-group select:focus { outline: none; border-color: #000; }
+    .form-group input.has-error { border-color: #c00; }
+
+    /* Submit button — exactly like site's btn--full */
+    .btn-place-order {
+      display: block; width: 100%; margin-top: 24px;
+      background: #111111; color: #fff;
+      border: none; padding: 16px 20px;
+      font-family: Outfit, sans-serif; font-size: 15px; font-weight: 600;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      cursor: pointer; border-radius: var(--buttonRadius, 0);
+      transition: background 0.2s;
+    }
+    .btn-place-order:hover { background: #333; }
+    .btn-place-order:disabled { background: #aaa; cursor: not-allowed; }
+    .btn-place-order .spinner {
+      width: 16px; height: 16px;
+      border: 2px solid rgba(255,255,255,0.4); border-top-color: #fff;
+      border-radius: 50%; animation: spin 0.7s linear infinite;
+      display: inline-block; margin-right: 8px; vertical-align: middle;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .secure-checkout-note { text-align: center; font-size: 12px; color: #999; margin-top: 12px; display: flex; align-items: center; justify-content: center; gap: 5px; }
+
+    /* Payment Methods UI */
+    .payment-methods-wrapper { display: flex; flex-direction: column; gap: 14px; margin-top: 6px; }
+    .payment-option-card {
+      border: 1px solid #e2e2e2;
+      border-radius: var(--buttonRadius, 4px);
+      background: #ffffff;
+      overflow: hidden;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      cursor: pointer;
+    }
+    .payment-option-card:hover { border-color: #bbbbbb; }
+    .payment-option-card.active {
+      border: 2px solid #111111;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+    }
+    .payment-option-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 18px;
+      background: #fafafa;
+      border-bottom: 1px solid transparent;
+      transition: background 0.2s;
+    }
+    .payment-option-card.active .payment-option-header {
+      background: #fff;
+      border-bottom-color: #f0f0f0;
+    }
+    .payment-header-left { display: flex; align-items: center; gap: 12px; }
+    .payment-radio-circle {
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      border: 2px solid #ccc;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.2s;
+    }
+    .payment-option-card.active .payment-radio-circle {
+      border-color: #111;
+      background: #111;
+    }
+    .payment-radio-circle::after {
+      content: ""; width: 6px; height: 6px;
+      border-radius: 50%; background: #fff;
+      opacity: 0; transform: scale(0.4);
+      transition: all 0.2s;
+    }
+    .payment-option-card.active .payment-radio-circle::after {
+      opacity: 1; transform: scale(1);
+    }
+    .payment-title-wrap { display: flex; flex-direction: column; }
+    .payment-title { font-size: 14px; font-weight: 600; color: #111; display: flex; align-items: center; gap: 8px; }
+    .payment-subtitle { font-size: 11px; color: #777; margin-top: 2px; }
+    .payment-badge-cod {
+      background: #e8f5e9; color: #2e7d32;
+      font-size: 10px; font-weight: 600;
+      letter-spacing: 0.5px; text-transform: uppercase;
+      padding: 3px 8px; border-radius: 12px;
+    }
+    .payment-icons { display: flex; align-items: center; gap: 6px; }
+    .payment-icons img, .payment-icons svg { height: 20px; width: auto; opacity: 0.85; }
+    .payment-option-body {
+      max-height: 0;
+      opacity: 0;
+      padding: 0 18px;
+      overflow: hidden;
+      transition: max-height 0.35s ease, opacity 0.3s ease, padding 0.35s ease;
+      background: #ffffff;
+    }
+    .payment-option-card.active .payment-option-body {
+      max-height: 350px;
+      opacity: 1;
+      padding: 18px;
+    }
+    .card-inputs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .cod-info-box {
+      background: #f8f9fa; border: 1px dashed #cccccc;
+      border-radius: 4px; padding: 14px 16px;
+      display: flex; align-items: flex-start; gap: 12px;
+    }
+    .cod-info-box svg { flex-shrink: 0; margin-top: 2px; }
+    .cod-info-text { font-size: 13px; color: #444; line-height: 1.5; }
+    .cod-info-text strong { color: #111; font-weight: 600; }
+
+    /* Error message */
+    .form-error { background: #fff0f0; border: 1px solid #fbb; color: #c00; padding: 12px 16px; margin-top: 16px; font-size: 13px; border-radius: 2px; display: none; }
+
+    /* SUCCESS OVERLAY */
+    .success-overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,0.7); z-index: 9999;
+      align-items: center; justify-content: center;
+    }
+    .success-overlay.active { display: flex; }
+    .success-card {
+      background: #fff; max-width: 500px; width: 92%; padding: 48px 40px;
+      text-align: center; border-radius: 0;
+    }
+    .success-tick { width: 72px; height: 72px; border-radius: 50%; background: #111; display: flex; align-items: center; justify-content: center; margin: 0 auto 24px; }
+    .success-tick svg { width: 36px; height: 36px; }
+    .success-card h2 { font-family: "Tenor Sans", sans-serif; font-size: 26px; margin-bottom: 12px; }
+    .success-card p { font-size: 14px; color: #555; line-height: 1.6; margin-bottom: 8px; }
+    .order-id-badge { font-family: "Tenor Sans", sans-serif; font-size: 20px; color: #111; background: #f5f5f5; padding: 12px 20px; display: inline-block; margin: 14px 0; letter-spacing: 2px; }
+    .btn-continue { display: inline-block; margin-top: 20px; background: #111; color: #fff; padding: 13px 32px; font-family: Outfit, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; border: none; cursor: pointer; }
+    .btn-continue:hover { background: #333; }
+
+    /* Empty cart */
+    .empty-cart { text-align: center; padding: 60px 20px; color: #888; }
+    .empty-cart a { color: #000; font-weight: 600; }
+
+    @media (max-width: 768px) {
+      .checkout-page { grid-template-columns: 1fr; }
+      .order-summary-panel { padding: 32px 20px; }
+      .checkout-form-panel { padding: 32px 20px; }
+      .form-row-grid { grid-template-columns: 1fr; }
+      .header-wrapper { padding: 0 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Announcement bar (matches site) -->
+<div class="announcement-bar">
+  <span>Free Shipping on U.S. Orders $50+ &nbsp;|&nbsp; <a href="/pages/rewards">Earn Rewards</a></span>
+</div>
+
+<!-- Site Header (matches site) -->
+<div id="SiteHeader">
+  <div class="header-wrapper">
+    <div class="header-left">
+      <a href="/" class="header-back">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+        Back to Store
+      </a>
+    </div>
+    <div class="header-logo">
+      <a href="/"><img src="/cdn/shop/files/gdy_robo_stacked_blck_1.png?v=1666970473" alt="Good Dye Young"></a>
+    </div>
+    <div class="header-right">
+      <span class="header-secure">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="#4CAF50"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
+        Secure Checkout
+      </span>
+    </div>
+  </div>
+</div>
+
+<!-- Main Layout -->
+<div class="checkout-page">
+
+  <!-- LEFT: Order Summary -->
+  <div class="order-summary-panel">
+    <div class="summary-label">Your Order</div>
+    <div id="cartItemsList">
+      <div class="empty-cart" style="color:#888;">Loading cart...</div>
+    </div>
+    <div class="order-totals" id="orderTotals" style="display:none;">
+      <div class="total-line"><span>Subtotal</span><span id="subtotalAmt">$0.00</span></div>
+      <div class="total-line"><span>Shipping</span><span>Free</span></div>
+      <div class="total-line grand"><span>Total</span><span id="totalAmt">$0.00</span></div>
+      <div class="free-ship-note">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="#4CAF50"><path d="M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4zM6 18.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm13.5-9l1.96 2.5H17V9.5h2.5zm-1.5 9c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+        Free shipping on orders $50+
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT: Checkout Form -->
+  <div class="checkout-form-panel">
+
+    <div class="form-section-head">Contact Information</div>
+    <form id="checkoutForm" novalidate>
+
+      <div class="form-group">
+        <label for="co-email">Email Address *</label>
+        <input type="email" id="co-email" name="email" placeholder="you@example.com" required autocomplete="email">
+      </div>
+      <div class="form-group">
+        <label for="co-phone">Phone Number</label>
+        <input type="tel" id="co-phone" name="phone" placeholder="+1 (555) 000-0000" autocomplete="tel">
+      </div>
+
+      <div class="form-section-head">Shipping Address</div>
+      <div class="form-row-grid">
+        <div class="form-group">
+          <label for="co-fname">First Name *</label>
+          <input type="text" id="co-fname" name="first_name" placeholder="Jane" required autocomplete="given-name">
+        </div>
+        <div class="form-group">
+          <label for="co-lname">Last Name *</label>
+          <input type="text" id="co-lname" name="last_name" placeholder="Doe" required autocomplete="family-name">
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="co-address">Street Address *</label>
+        <input type="text" id="co-address" name="address" placeholder="123 Main St" required autocomplete="address-line1">
+      </div>
+      <div class="form-row-grid">
+        <div class="form-group">
+          <label for="co-city">City *</label>
+          <input type="text" id="co-city" name="city" placeholder="New York" required autocomplete="address-level2">
+        </div>
+        <div class="form-group">
+          <label for="co-state">State</label>
+          <input type="text" id="co-state" name="state" placeholder="NY" autocomplete="address-level1">
+        </div>
+      </div>
+      <div class="form-row-grid">
+        <div class="form-group">
+          <label for="co-zip">ZIP / Postcode</label>
+          <input type="text" id="co-zip" name="postcode" placeholder="10001" autocomplete="postal-code">
+        </div>
+        <div class="form-group">
+          <label for="co-country">Country</label>
+          <select id="co-country" name="country" autocomplete="country">
+            <option value="US" selected>United States</option>
+            <option value="CA">Canada</option>
+            <option value="GB">United Kingdom</option>
+            <option value="AU">Australia</option>
+            <option value="DE">Germany</option>
+            <option value="FR">France</option>
+            <option value="PK">Pakistan</option>
+            <option value="IN">India</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-section-head">Payment Method</div>
+      <div class="payment-methods-wrapper">
+        <!-- Option 1: Cash on Delivery (COD) -->
+        <label class="payment-option-card active" data-method="cod">
+          <input type="radio" name="payment_method" value="cod" checked style="display:none;">
+          <div class="payment-option-header">
+            <div class="payment-header-left">
+              <div class="payment-radio-circle"></div>
+              <div class="payment-title-wrap">
+                <div class="payment-title">
+                  Cash on Delivery (COD)
+                  <span class="payment-badge-cod">No Advance Payment</span>
+                </div>
+                <div class="payment-subtitle">Pay with cash upon delivery of your order</div>
+              </div>
+            </div>
+            <div class="payment-icons">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2e7d32" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg>
+            </div>
+          </div>
+          <div class="payment-option-body">
+            <div class="cod-info-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2e7d32" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              <div class="cod-info-text">
+                <strong>Pay on Delivery Selected:</strong> You will pay the courier in cash when your package arrives at your shipping address. No online payment required today.
+              </div>
+            </div>
+          </div>
+        </label>
+
+        <!-- Option 2: Credit / Debit Card -->
+        <label class="payment-option-card" data-method="card">
+          <input type="radio" name="payment_method" value="card" style="display:none;">
+          <div class="payment-option-header">
+            <div class="payment-header-left">
+              <div class="payment-radio-circle"></div>
+              <div class="payment-title-wrap">
+                <div class="payment-title">Credit / Debit Card</div>
+                <div class="payment-subtitle">Visa, Mastercard, American Express, Discover</div>
+              </div>
+            </div>
+            <div class="payment-icons">
+              <svg width="28" height="20" viewBox="0 0 36 24" fill="none"><rect width="36" height="24" rx="3" fill="#1434CB"/><path d="M14 17L16.5 7H19L16.5 17H14ZM24.5 7.2C23.9 7 23.1 6.8 22 6.8C19.2 6.8 17.3 8.3 17.3 10.4C17.3 12 18.8 12.9 19.9 13.5C21 14.1 21.4 14.5 21.4 15.1C21.4 16 20.3 16.4 19.2 16.4C17.8 16.4 17 16 16.1 15.6L15.6 15.4L15.2 18C16.1 18.4 17.7 18.8 19.4 18.8C22.4 18.8 24.3 17.3 24.3 15C24.3 13.7 23.4 12.7 21.7 11.9C20.7 11.4 20.1 11 20.1 10.3C20.1 9.7 20.8 9.2 22 9.2C22.9 9.2 23.6 9.4 24.2 9.6L24.5 9.8L24.5 7.2ZM31 17H33.2L31.3 7H29.1C28.4 7 27.9 7.4 27.6 8.1L23.6 17H26.3L26.8 15.5H30.1L30.4 17H31ZM27.6 13.4L29.1 9.3L29.9 13.4H27.6ZM11.8 7H9.2L6.1 13.9L4.8 7.6C4.6 7.2 4.3 7 3.8 7H0.2L0 7.3C0.8 7.5 1.7 7.9 2.4 8.3C2.8 8.5 2.9 8.7 3.1 9.4L5.1 17H7.9L11.8 7Z" fill="white"/></svg>
+              <svg width="28" height="20" viewBox="0 0 36 24" fill="none"><rect width="36" height="24" rx="3" fill="#EB001B"/><circle cx="13.5" cy="12" r="7" fill="#FF5F00"/><circle cx="22.5" cy="12" r="7" fill="#F79E1B"/><path d="M18 16.3C16.6 15.3 15.8 13.7 15.8 12C15.8 10.3 16.6 8.7 18 7.7C19.4 8.7 20.2 10.3 20.2 12C20.2 13.7 19.4 15.3 18 16.3Z" fill="#FF5F00"/></svg>
+            </div>
+          </div>
+          <div class="payment-option-body">
+            <div class="form-group" style="margin-bottom: 12px;">
+              <label for="card-num">Card Number</label>
+              <input type="text" id="card-num" placeholder="4532 •••• •••• ••••" maxlength="19" autocomplete="cc-number">
+            </div>
+            <div class="card-inputs-grid">
+              <div class="form-group" style="margin-bottom: 0;">
+                <label for="card-exp">Expiration Date</label>
+                <input type="text" id="card-exp" placeholder="MM / YY" maxlength="7" autocomplete="cc-exp">
+              </div>
+              <div class="form-group" style="margin-bottom: 0;">
+                <label for="card-cvc">Security Code</label>
+                <input type="text" id="card-cvc" placeholder="CVC" maxlength="4" autocomplete="cc-csc">
+              </div>
+            </div>
+          </div>
+        </label>
+      </div>
+
+      <div class="form-error" id="formError"></div>
+
+      <button type="submit" class="btn-place-order" id="placeOrderBtn">
+        Place Order
+      </button>
+      <div class="secure-checkout-note">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="#4CAF50"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
+        Your order is secured &amp; encrypted
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- SUCCESS OVERLAY -->
+<div class="success-overlay" id="successOverlay">
+  <div class="success-card">
+    <div class="success-tick">
+      <svg viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M14 27L22 35L38 18" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <h2>Order Confirmed!</h2>
+    <p>Thank you for your order. We've received it and will be in touch soon.</p>
+    <div class="order-id-badge" id="orderIdBadge">Order #—</div>
+    <div id="successPaymentBadge" style="margin: 6px 0 16px; font-size: 13px; font-weight: 600; color: #111; background: #f8f9fa; border: 1px solid #e0e0e0; padding: 10px 18px; display: inline-flex; align-items: center; gap: 8px; border-radius: 4px;"></div>
+    <p id="successEmail" style="font-size:13px;color:#999;"></p>
+    <button class="btn-continue" onclick="window.location.href='/'">Continue Shopping</button>
+  </div>
+</div>
+
+<script>
+(function() {
+  var cartData = null;
+  var syncOrderId = null;
+  var isSyncing = false;
+
+  // Format price from cents
+  function fmtPrice(cents) {
+    return '$' + (cents / 100).toFixed(2);
+  }
+
+  // Load cart items
+  function loadCart() {
+    fetch('/cart.js')
+      .then(function(r) { return r.json(); })
+      .then(function(cart) {
+        cartData = cart;
+        renderCart(cart);
+        // Initial sync of the cart with WooCommerce
+        triggerCartSync();
+      })
+      .catch(function() {
+        document.getElementById('cartItemsList').innerHTML =
+          '<div class="empty-cart"><p>Could not load cart.</p><a href="/">Return to store</a></div>';
+      });
+  }
+
+  function renderCart(cart) {
+    var list = document.getElementById('cartItemsList');
+    var totals = document.getElementById('orderTotals');
+
+    if (!cart.items || cart.items.length === 0) {
+      list.innerHTML = '<div class="empty-cart" style="color:#888;"><p>Your cart is empty.</p><a href="/" style="color:#aaa;">Return to store</a></div>';
+      return;
+    }
+
+    var html = '';
+    cart.items.forEach(function(item) {
+      var img = item.featured_image && item.featured_image.url
+        ? item.featured_image.url
+        : (item.image || '/cdn/shop/files/gdy_robo_stacked_blck_1.png?v=1666970473');
+      html += '<div class="cart-item-row">';
+      html += '<div class="cart-item-img-wrap">';
+      html += '<img src="' + img + '" alt="' + (item.product_title || item.title) + '">';
+      html += '<span class="qty-pill">' + item.quantity + '</span>';
+      html += '</div>';
+      html += '<div class="cart-item-meta">';
+      html += '<div class="cart-item-title">' + (item.product_title || item.title) + '</div>';
+      if (item.variant_title) html += '<div class="cart-item-sub">' + item.variant_title + '</div>';
+      html += '</div>';
+      html += '<div class="cart-item-price">' + fmtPrice(item.line_price || item.final_line_price || 0) + '</div>';
+      html += '</div>';
+    });
+    list.innerHTML = html;
+
+    var total = cart.total_price || 0;
+    document.getElementById('subtotalAmt').textContent = fmtPrice(total);
+    document.getElementById('totalAmt').textContent = fmtPrice(total);
+    totals.style.display = 'block';
+  }
+
+  // Trigger silent cart sync with email
+  function triggerCartSync() {
+    var email = document.getElementById('co-email').value.trim();
+    // Validate simple email regex before syncing
+    if (!email || !/\S+@\S+\.\S+/.test(email)) return;
+    if (isSyncing) return;
+    isSyncing = true;
+
+    console.log('[SYNC] Syncing cart to WooCommerce for email:', email);
+    fetch('/api/sync-cart', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: email, sync_order_id: syncOrderId || null })
+    })
+    .then(function(r) { return r.json(); })
+    .then(function(res) {
+      isSyncing = false;
+      if (res.success && res.order_id) {
+        syncOrderId = res.order_id;
+        console.log('[SYNC] Cart synced. Order ID: ', syncOrderId);
+      }
+    })
+    .catch(function(err) {
+      isSyncing = false;
+      console.error('[SYNC] Sync failed:', err);
+    });
+  }
+
+  // Sync on email change/blur
+  document.getElementById('co-email').addEventListener('change', triggerCartSync);
+  document.getElementById('co-email').addEventListener('blur', triggerCartSync);
+
+  // Form submit
+  document.getElementById('checkoutForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    var btn = document.getElementById('placeOrderBtn');
+    var errBox = document.getElementById('formError');
+    errBox.style.display = 'none';
+
+    // Validate required fields
+    var email = document.getElementById('co-email').value.trim();
+    var firstName = document.getElementById('co-fname').value.trim();
+    var lastName = document.getElementById('co-lname').value.trim();
+    var address = document.getElementById('co-address').value.trim();
+    var city = document.getElementById('co-city').value.trim();
+
+    if (!email || !firstName || !lastName || !address || !city) {
+      errBox.textContent = 'Please fill in all required fields marked with *.';
+      errBox.style.display = 'block';
+      return;
+    }
+
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span>Placing Order...';
+
+    var selectedPaymentEl = document.querySelector('input[name="payment_method"]:checked');
+    var paymentMethod = selectedPaymentEl ? selectedPaymentEl.value : 'cod';
+    var paymentMethodTitle = paymentMethod === 'cod' ? 'Cash on Delivery (COD)' : 'Credit / Debit Card';
+
+    var payload = {
+      email: email,
+      phone: document.getElementById('co-phone').value.trim(),
+      first_name: firstName,
+      last_name: lastName,
+      address: address,
+      city: city,
+      state: document.getElementById('co-state').value.trim(),
+      postcode: document.getElementById('co-zip').value.trim(),
+      country: document.getElementById('co-country').value,
+      payment_method: paymentMethod,
+      payment_method_title: paymentMethodTitle,
+      sync_order_id: syncOrderId // send the pending WooCommerce order ID to update it
+    };
+
+    fetch('/api/place-order', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    })
+    .then(function(r) { return r.json(); })
+    .then(function(res) {
+      if (res.success) {
+        // Clear local cart cookie
+        fetch('/cart/clear.js', { method: 'POST' }).catch(function(){});
+        // Show success overlay
+        document.getElementById('orderIdBadge').textContent = 'Order #' + (res.order_id || '—');
+        var payBadge = document.getElementById('successPaymentBadge');
+        if (payBadge) {
+          if (paymentMethod === 'cod') {
+            payBadge.innerHTML = '<span style="color:#2e7d32;">💵 Payment Method:</span> Cash on Delivery (COD)';
+          } else {
+            payBadge.innerHTML = '<span style="color:#1434CB;">💳 Payment Method:</span> Credit / Debit Card';
+          }
+        }
+        if (email) document.getElementById('successEmail').textContent = 'Confirmation sent to: ' + email;
+        document.getElementById('successOverlay').classList.add('active');
+      } else {
+        errBox.textContent = res.error || 'Something went wrong. Please try again.';
+        errBox.style.display = 'block';
+        btn.disabled = false;
+        btn.textContent = 'Place Order';
+      }
+    })
+    .catch(function() {
+      errBox.textContent = 'Network error. Please check your connection and try again.';
+      errBox.style.display = 'block';
+      btn.disabled = false;
+      btn.textContent = 'Place Order';
+    });
+  });
+
+  // Payment option card toggling
+  var paymentCards = document.querySelectorAll('.payment-option-card');
+  paymentCards.forEach(function(card) {
+    card.addEventListener('click', function(e) {
+      paymentCards.forEach(function(c) { c.classList.remove('active'); });
+      card.classList.add('active');
+      var radio = card.querySelector('input[name="payment_method"]');
+      if (radio) radio.checked = true;
+    });
+  });
+
+  // Card formatting helpers
+  var cardNum = document.getElementById('card-num');
+  if (cardNum) {
+    cardNum.addEventListener('input', function(e) {
+      var val = e.target.value.replace(/\D/g, '').substring(0, 16);
+      var formatted = val.match(/.{1,4}/g);
+      e.target.value = formatted ? formatted.join(' ') : val;
+    });
+  }
+  var cardExp = document.getElementById('card-exp');
+  if (cardExp) {
+    cardExp.addEventListener('input', function(e) {
+      var val = e.target.value.replace(/\D/g, '').substring(0, 4);
+      if (val.length >= 2) {
+        e.target.value = val.substring(0, 2) + ' / ' + val.substring(2);
+      } else {
+        e.target.value = val;
+      }
+    });
+  }
+
+  loadCart();
+})();
+</script>
+</body>
+</html>

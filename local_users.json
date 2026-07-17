@@ -1,0 +1,471 @@
+{
+  "test.user@example.com": {
+    "email": "test.user@example.com",
+    "first_name": "Test",
+    "last_name": "User",
+    "phone": "+1 (555) 000-0000",
+    "address1": "123 Creative Street",
+    "address2": "Suite 400",
+    "city": "Austin",
+    "state": "TX",
+    "zip": "78701",
+    "country": "United States"
+  },
+  "john.doe@example.com": {
+    "email": "john.doe@example.com",
+    "first_name": "shafi",
+    "last_name": "Smith",
+    "phone": "+1 (800) 555-0199",
+    "address1": "500 Color Avenue",
+    "address2": "Suite 400",
+    "city": "Austin",
+    "state": "TX",
+    "zip": "73301",
+    "country": "United States"
+  },
+  "sarah.connor@example.com": {
+    "email": "sarah.connor@example.com",
+    "first_name": "Sarah",
+    "last_name": "Connor",
+    "phone": "",
+    "address1": "123 Creative Street",
+    "address2": "Suite 400",
+    "city": "Austin",
+    "state": "TX",
+    "zip": "78701",
+    "country": "United States",
+    "orders": [
+      {
+        "id": "GDY-562",
+        "date": "July 16, 2026",
+        "payment_status": "Paid",
+        "fulfillment_status": "Processing",
+        "total": "$38.00"
+      }
+    ]
+  },
+  "arooj@gmail.com": {
+    "email": "arooj@gmail.com",
+    "first_name": "Arooj",
+    "last_name": "",
+    "phone": "+1 (555) 000-0000",
+    "address1": "123 Creative Street",
+    "address2": "Suite 400",
+    "city": "Austin",
+    "state": "TX",
+    "zip": "78701",
+    "country": "United States"
+  },
+  "s@gmail.com": {
+    "email": "s@gmail.com",
+    "first_name": "ss",
+    "last_name": "s",
+    "phone": "",
+    "address1": "123 Creative Street",
+    "address2": "Suite 400",
+    "city": "Austin",
+    "state": "TX",
+    "zip": "78701",
+    "country": "United States",
+    "orders": [
+      {
+        "id": "GDY-570",
+        "woo_id": 570,
+        "date": "July 17, 2026",
+        "raw_date": "2026-07-17T06:27:10",
+        "payment_status": "Cancelled",
+        "payment_method": "Cash on Delivery (COD)",
+        "fulfillment_status": "Cancelled",
+        "status": "cancelled",
+        "total": "$19.00",
+        "raw_total": "19",
+        "line_items": [
+          {
+            "id": 75,
+            "name": "Pink Puff",
+            "product_id": 526,
+            "variation_id": 0,
+            "quantity": 1,
+            "tax_class": "",
+            "subtotal": "19",
+            "subtotal_tax": "0",
+            "total": "19",
+            "total_tax": "0",
+            "taxes": [],
+            "meta_data": [],
+            "sku": "",
+            "global_unique_id": "",
+            "price": 19,
+            "image": {
+              "id": "528",
+              "src": "https://codexcel.wp1.host/wp-content/uploads/2026/07/imgi_22_Overlay_PinkPuff_5oz_v1_1080x.jpg"
+            },
+            "parent_name": null
+          }
+        ],
+        "billing": {
+          "first_name": "ss",
+          "last_name": "s",
+          "company": "",
+          "address_1": "ajshjfhsdkgjdfk",
+          "address_2": "",
+          "city": "multan",
+          "state": "Pakistan",
+          "postcode": "12333",
+          "country": "US",
+          "email": "s@gmail.com",
+          "phone": "+92 1234567890"
+        },
+        "shipping": {
+          "first_name": "ss",
+          "last_name": "s",
+          "company": "",
+          "address_1": "ajshjfhsdkgjdfk",
+          "address_2": "",
+          "city": "multan",
+          "state": "Pakistan",
+          "postcode": "12333",
+          "country": "US",
+          "phone": ""
+        },
+        "customer_note": "Order placed via Good Dye Young store"
+      },
+      {
+        "id": "GDY-568",
+        "woo_id": 568,
+        "date": "July 17, 2026",
+        "raw_date": "2026-07-17T05:55:29",
+        "payment_status": "Paid",
+        "payment_method": "Credit / Debit Card",
+        "fulfillment_status": "Refunded",
+        "status": "refunded",
+        "total": "$19.00",
+        "raw_total": "19",
+        "line_items": [
+          {
+            "id": 74,
+            "name": "Green",
+            "product_id": 411,
+            "variation_id": 0,
+            "quantity": 1,
+            "tax_class": "",
+            "subtotal": "19",
+            "subtotal_tax": "0",
+            "total": "19",
+            "total_tax": "0",
+            "taxes": [],
+            "meta_data": [],
+            "sku": "",
+            "global_unique_id": "",
+            "price": 19,
+            "image": {
+              "id": "402",
+              "src": "https://codexcel.wp1.host/wp-content/uploads/2026/07/imgi_57_Glitched-PPage-Ecomm-Limelight-Swatch_a219bfc1-3a58-4e01-b47e-8d3087a2cf22_900x.jpg"
+            },
+            "parent_name": null
+          }
+        ],
+        "billing": {
+          "first_name": "ss",
+          "last_name": "s",
+          "company": "",
+          "address_1": "aergyuigdfse",
+          "address_2": "",
+          "city": "KARACHI",
+          "state": "Pakistan",
+          "postcode": "1001",
+          "country": "US",
+          "email": "s@gmail.com",
+          "phone": "+92 1234567890"
+        },
+        "shipping": {
+          "first_name": "ss",
+          "last_name": "s",
+          "company": "",
+          "address_1": "aergyuigdfse",
+          "address_2": "",
+          "city": "KARACHI",
+          "state": "Pakistan",
+          "postcode": "1001",
+          "country": "US",
+          "phone": ""
+        },
+        "customer_note": "Order placed via Good Dye Young store"
+      },
+      {
+        "id": "GDY-567",
+        "woo_id": 567,
+        "date": "July 17, 2026",
+        "raw_date": "2026-07-17T05:23:47",
+        "payment_status": "Pay on Delivery",
+        "payment_method": "Cash on Delivery (COD)",
+        "fulfillment_status": "On Hold",
+        "status": "on-hold",
+        "total": "$19.00",
+        "raw_total": "19",
+        "line_items": [
+          {
+            "id": 73,
+            "name": "Riot",
+            "product_id": 457,
+            "variation_id": 0,
+            "quantity": 1,
+            "tax_class": "",
+            "subtotal": "19",
+            "subtotal_tax": "0",
+            "total": "19",
+            "total_tax": "0",
+            "taxes": [],
+            "meta_data": [],
+            "sku": "",
+            "global_unique_id": "",
+            "price": 19,
+            "image": {
+              "id": "445",
+              "src": "https://codexcel.wp1.host/wp-content/uploads/2026/07/imgi_51_Overlay_Riot_5oz_v1_1080x.jpg"
+            },
+            "parent_name": null
+          }
+        ],
+        "billing": {
+          "first_name": "ss",
+          "last_name": "s",
+          "company": "",
+          "address_1": "444 ffrtty",
+          "address_2": "",
+          "city": "lahore",
+          "state": "Pakistan",
+          "postcode": "133435",
+          "country": "US",
+          "email": "s@gmail.com",
+          "phone": "+92 1234567890"
+        },
+        "shipping": {
+          "first_name": "ss",
+          "last_name": "s",
+          "company": "",
+          "address_1": "444 ffrtty",
+          "address_2": "",
+          "city": "lahore",
+          "state": "Pakistan",
+          "postcode": "133435",
+          "country": "US",
+          "phone": ""
+        },
+        "customer_note": "Order placed via Good Dye Young store"
+      },
+      {
+        "id": "GDY-564",
+        "woo_id": 564,
+        "date": "July 17, 2026",
+        "raw_date": "2026-07-17T02:03:23",
+        "payment_status": "Paid",
+        "payment_method": "Pay on Delivery",
+        "fulfillment_status": "Processing",
+        "status": "processing",
+        "total": "$38.00",
+        "raw_total": "38",
+        "line_items": [
+          {
+            "id": 70,
+            "name": "Pink Puff",
+            "product_id": 526,
+            "variation_id": 0,
+            "quantity": 1,
+            "tax_class": "",
+            "subtotal": "19",
+            "subtotal_tax": "0",
+            "total": "19",
+            "total_tax": "0",
+            "taxes": [],
+            "meta_data": [],
+            "sku": "",
+            "global_unique_id": "",
+            "price": 19,
+            "image": {
+              "id": "528",
+              "src": "https://codexcel.wp1.host/wp-content/uploads/2026/07/imgi_22_Overlay_PinkPuff_5oz_v1_1080x.jpg"
+            },
+            "parent_name": null
+          },
+          {
+            "id": 71,
+            "name": "Pink Puff",
+            "product_id": 526,
+            "variation_id": 0,
+            "quantity": 1,
+            "tax_class": "",
+            "subtotal": "19",
+            "subtotal_tax": "0",
+            "total": "19",
+            "total_tax": "0",
+            "taxes": [],
+            "meta_data": [],
+            "sku": "",
+            "global_unique_id": "",
+            "price": 19,
+            "image": {
+              "id": "528",
+              "src": "https://codexcel.wp1.host/wp-content/uploads/2026/07/imgi_22_Overlay_PinkPuff_5oz_v1_1080x.jpg"
+            },
+            "parent_name": null
+          }
+        ],
+        "billing": {
+          "first_name": "ss",
+          "last_name": "s",
+          "company": "",
+          "address_1": "wertyu",
+          "address_2": "",
+          "city": "multan",
+          "state": "Pakistan",
+          "postcode": "12344",
+          "country": "US",
+          "email": "s@gmail.com",
+          "phone": "+92 1234567890"
+        },
+        "shipping": {
+          "first_name": "ss",
+          "last_name": "s",
+          "company": "",
+          "address_1": "wertyu",
+          "address_2": "",
+          "city": "multan",
+          "state": "Pakistan",
+          "postcode": "12344",
+          "country": "US",
+          "phone": ""
+        },
+        "customer_note": "Order placed via Good Dye Young store"
+      },
+      {
+        "id": "GDY-563",
+        "woo_id": 563,
+        "date": "July 16, 2026",
+        "raw_date": "2026-07-16T11:43:23",
+        "payment_status": "Paid",
+        "payment_method": "Pay on Delivery",
+        "fulfillment_status": "Completed",
+        "status": "completed",
+        "total": "$72.00",
+        "raw_total": "72",
+        "line_items": [
+          {
+            "id": 66,
+            "name": "Green",
+            "product_id": 411,
+            "variation_id": 0,
+            "quantity": 1,
+            "tax_class": "",
+            "subtotal": "19",
+            "subtotal_tax": "0",
+            "total": "19",
+            "total_tax": "0",
+            "taxes": [],
+            "meta_data": [],
+            "sku": "",
+            "global_unique_id": "",
+            "price": 19,
+            "image": {
+              "id": "402",
+              "src": "https://codexcel.wp1.host/wp-content/uploads/2026/07/imgi_57_Glitched-PPage-Ecomm-Limelight-Swatch_a219bfc1-3a58-4e01-b47e-8d3087a2cf22_900x.jpg"
+            },
+            "parent_name": null
+          },
+          {
+            "id": 67,
+            "name": "GDY HAIR LIGHTENING KIT",
+            "product_id": 485,
+            "variation_id": 0,
+            "quantity": 1,
+            "tax_class": "",
+            "subtotal": "17",
+            "subtotal_tax": "0",
+            "total": "17",
+            "total_tax": "0",
+            "taxes": [],
+            "meta_data": [],
+            "sku": "",
+            "global_unique_id": "",
+            "price": 17,
+            "image": {
+              "id": "492",
+              "src": "https://codexcel.wp1.host/wp-content/uploads/2026/07/imgi_59_Overlay_LighteningKit_SS_v1_1080x.jpg"
+            },
+            "parent_name": null
+          },
+          {
+            "id": 68,
+            "name": "Green",
+            "product_id": 411,
+            "variation_id": 0,
+            "quantity": 1,
+            "tax_class": "",
+            "subtotal": "19",
+            "subtotal_tax": "0",
+            "total": "19",
+            "total_tax": "0",
+            "taxes": [],
+            "meta_data": [],
+            "sku": "",
+            "global_unique_id": "",
+            "price": 19,
+            "image": {
+              "id": "402",
+              "src": "https://codexcel.wp1.host/wp-content/uploads/2026/07/imgi_57_Glitched-PPage-Ecomm-Limelight-Swatch_a219bfc1-3a58-4e01-b47e-8d3087a2cf22_900x.jpg"
+            },
+            "parent_name": null
+          },
+          {
+            "id": 69,
+            "name": "GDY HAIR LIGHTENING KIT",
+            "product_id": 485,
+            "variation_id": 0,
+            "quantity": 1,
+            "tax_class": "",
+            "subtotal": "17",
+            "subtotal_tax": "0",
+            "total": "17",
+            "total_tax": "0",
+            "taxes": [],
+            "meta_data": [],
+            "sku": "",
+            "global_unique_id": "",
+            "price": 17,
+            "image": {
+              "id": "492",
+              "src": "https://codexcel.wp1.host/wp-content/uploads/2026/07/imgi_59_Overlay_LighteningKit_SS_v1_1080x.jpg"
+            },
+            "parent_name": null
+          }
+        ],
+        "billing": {
+          "first_name": "ss",
+          "last_name": "s",
+          "company": "",
+          "address_1": "wqerrt",
+          "address_2": "",
+          "city": "multan",
+          "state": "Pakistan",
+          "postcode": "1233444",
+          "country": "US",
+          "email": "s@gmail.com",
+          "phone": "12345678343"
+        },
+        "shipping": {
+          "first_name": "ss",
+          "last_name": "s",
+          "company": "",
+          "address_1": "wqerrt",
+          "address_2": "",
+          "city": "multan",
+          "state": "Pakistan",
+          "postcode": "1233444",
+          "country": "US",
+          "phone": ""
+        },
+        "customer_note": "Order placed via Good Dye Young store"
+      }
+    ]
+  }
+}

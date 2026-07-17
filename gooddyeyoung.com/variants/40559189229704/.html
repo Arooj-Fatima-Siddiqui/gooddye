@@ -1,0 +1,272 @@
+<div id="shopify-section-store-availability" class="shopify-section"><div
+  data-section-id="store-availability"
+  data-section-type="store-availability"></div>
+
+
+</div>
+<script id="wp-forms-bridge">
+(function() {
+  'use strict';
+
+  // API endpoints
+  const FORM_API_BASE = '/api/wp-forms';
+  const ACCOUNT_API_BASE = '/api/wp-accounts';
+
+  // Track forms we've already intercepted
+  const interceptedForms = new WeakSet();
+
+  /**
+   * Detect form type from a form element
+   */
+  function detectFormType(form) {
+    const action = (form.getAttribute('action') || '').toLowerCase();
+    const formTypeInput = form.querySelector('input[name="form_type"]');
+    const formType = formTypeInput ? formTypeInput.value : '';
+
+    // Contact form
+    if (formType === 'contact' || action.includes('/contact') || form.classList.contains('contact-form')) {
+      return 'contact';
+    }
+
+    // Login form
+    if (formType === 'customer_login' || action.includes('/account/login') || (form.querySelector('input[name="customer[email]"]') && action.includes('login'))) {
+      return 'login';
+    }
+
+    // Register form
+    if (formType === 'create_customer' || (action.includes('/account') && form.querySelector('input[name="customer[first_name]"]'))) {
+      return 'register';
+    }
+
+    // Newsletter / email signup
+    if (formType === 'customer' || action.includes('/subscribe') || action.includes('/newsletter') ||
+        form.classList.contains('newsletter-form') || (form.querySelector('input[name*="email"]') && !form.querySelector('textarea'))) {
+      // Only classify as newsletter if it's a simple email-only form
+      const inputs = form.querySelectorAll('input:not([type="hidden"]):not([type="submit"])');
+      const hasOnlyEmail = inputs.length === 1 && inputs[0].type === 'email';
+      if (hasOnlyEmail) return 'newsletter';
+    }
+
+    return null;
+  }
+
+  /**
+   * Serialize form data to a plain object
+   */
+  function serializeForm(form) {
+    const data = {};
+    const formData = new FormData(form);
+    for (const [key, value] of formData.entries()) {
+      // Skip hidden Shopify fields
+      if (['utf8', 'form_key', 'h-captcha-response', 'g-recaptcha-response', 'recaptcha-v3-token'].includes(key)) {
+        continue;
+      }
+      data[key] = value;
+    }
+    return data;
+  }
+
+  /**
+   * Show a success message near the form
+   */
+  function showSuccess(form, message, redirectUrl) {
+    const existing = form.parentElement.querySelector('.wp-bridge-msg');
+    if (existing) existing.remove();
+
+    const msgEl = document.createElement('div');
+    msgEl.className = 'wp-bridge-msg';
+    msgEl.style.cssText = 'padding: 15px; margin: 15px 0; background: #d4edda; color: #155724; border: 1px solid #c3e6cb; border-radius: 6px; font-size: 14px; text-align: center; animation: fadeIn 0.3s ease;';
+    msgEl.textContent = message || 'Success!';
+    form.parentElement.insertBefore(msgEl, form);
+
+    if (redirectUrl) {
+      setTimeout(() => {
+        window.location.href = redirectUrl;
+      }, 1500);
+    } else {
+      form.style.display = 'none';
+      setTimeout(() => {
+        msgEl.remove();
+        form.style.display = '';
+        form.reset();
+      }, 5000);
+    }
+  }
+
+  /**
+   * Show an error message near the form
+   */
+  function showError(form, message) {
+    const existing = form.parentElement.querySelector('.wp-bridge-msg');
+    if (existing) existing.remove();
+
+    const msgEl = document.createElement('div');
+    msgEl.className = 'wp-bridge-msg';
+    msgEl.style.cssText = 'padding: 15px; margin: 15px 0; background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; border-radius: 6px; font-size: 14px; text-align: center;';
+    msgEl.textContent = message || 'Something went wrong. Please try again.';
+    form.parentElement.insertBefore(msgEl, form);
+
+    setTimeout(() => msgEl.remove(), 5000);
+  }
+
+  /**
+   * Submit form data to our API
+   */
+  async function submitToWordPress(formType, formData, form) {
+    try {
+      const submitBtn = form.querySelector('button[type="submit"], input[type="submit"]');
+      const originalText = submitBtn ? (submitBtn.textContent || submitBtn.value) : '';
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        if (submitBtn.tagName === 'BUTTON') submitBtn.textContent = 'Processing...';
+        else submitBtn.value = 'Processing...';
+      }
+
+      let apiPath = '';
+      let payload = {};
+
+      if (formType === 'contact' || formType === 'newsletter') {
+        apiPath = FORM_API_BASE + '/' + formType;
+        payload = formData;
+      } else if (formType === 'login') {
+        apiPath = ACCOUNT_API_BASE + '/login';
+        payload = {
+          email: formData['customer[email]'],
+          password: formData['customer[password]']
+        };
+      } else if (formType === 'register') {
+        apiPath = ACCOUNT_API_BASE + '/register';
+        payload = {
+          email: formData['customer[email]'],
+          password: formData['customer[password]'],
+          first_name: formData['customer[first_name]'] || '',
+          last_name: formData['customer[last_name]'] || ''
+        };
+      }
+
+      const response = await fetch(apiPath, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+
+      const result = await response.json();
+
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        if (submitBtn.tagName === 'BUTTON') submitBtn.textContent = originalText;
+        else submitBtn.value = originalText;
+      }
+
+      if (result.success) {
+        const successMsg = formType === 'login' ? 'Login successful! Redirecting...' : 
+                           formType === 'register' ? 'Registration successful! Redirecting...' :
+                           result.message;
+        const redirect = (formType === 'login' || formType === 'register') ? '/account' : null;
+        showSuccess(form, successMsg, redirect);
+      } else {
+        showError(form, result.message || 'Submission failed. Please try again.');
+      }
+    } catch (err) {
+      showError(form, 'Network error. Please check your connection.');
+      console.error('[WP-Bridge] Network error:', err);
+    }
+  }
+
+  /**
+   * Update header account links based on login state
+   */
+  function updateHeaderLoginState() {
+    let email = null;
+    const cookies = document.cookie.split(';');
+    for (let c of cookies) {
+      const parts = c.split('=');
+      if (parts[0].trim() === 'logged_in_user') {
+        email = decodeURIComponent(parts.slice(1).join('='));
+        break;
+      }
+    }
+
+    if (email) {
+      console.log('[WP-Bridge] Active login session found for:', email);
+      
+      // 1. Update text label on desktop
+      const fallbackTexts = document.querySelectorAll('.site-nav__icons .icon__fallback-text');
+      fallbackTexts.forEach(el => {
+        if (el.textContent.trim().toLowerCase() === 'log in') {
+          el.textContent = 'My Account';
+        }
+      });
+
+      // 2. Change SVG user icon styles to represent an active logged-in session (pink/orange glow)
+      const userIcons = document.querySelectorAll('.site-nav__icons .icon-user');
+      userIcons.forEach(svg => {
+        svg.style.color = '#ff4f33';
+        svg.style.fill = '#ff4f33';
+        const parentA = svg.closest('a');
+        if (parentA) {
+          parentA.setAttribute('title', 'Logged in as ' + email);
+        }
+      });
+
+      // 3. Update mobile navigation link
+      const mobileNavLinks = document.querySelectorAll('.mobile-nav__link');
+      mobileNavLinks.forEach(link => {
+        if (link.textContent.trim().toLowerCase() === 'log in') {
+          link.textContent = 'My Account (' + email.split('@')[0] + ')';
+        }
+      });
+    }
+  }
+
+  /**
+   * Intercept a form's submit event
+   */
+  function interceptForm(form) {
+    if (interceptedForms.has(form)) return;
+
+    const formType = detectFormType(form);
+    if (!formType) return;
+
+    interceptedForms.add(form);
+    console.log('[WP-Bridge] Intercepting form:', formType);
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      e.stopImmediatePropagation();
+
+      const formData = serializeForm(form);
+      submitToWordPress(formType, formData, form);
+    }, true);
+  }
+
+  function scanForForms() {
+    document.querySelectorAll('form').forEach(interceptForm);
+    updateHeaderLoginState();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', scanForForms);
+  } else {
+    scanForForms();
+  }
+
+  const observer = new MutationObserver((mutations) => {
+    for (const mutation of mutations) {
+      for (const node of mutation.addedNodes) {
+        if (node.nodeType === 1) {
+          if (node.tagName === 'FORM') interceptForm(node);
+          node.querySelectorAll && node.querySelectorAll('form').forEach(interceptForm);
+        }
+      }
+    }
+  });
+  observer.observe(document.body || document.documentElement, { childList: true, subtree: true });
+
+  console.log('[WP-Bridge] WordPress Bridge fully loaded');
+})();
+</script>
+<style>
+@keyframes fadeIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+</style>
